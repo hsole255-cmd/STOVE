@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-am="የምጣድ ድርጅት መመዝገቢያ" data-en="Stove Manufacturing Co. Registration">የምጣድ ድርጅት መመዝገቢያ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body onload="toggleLanguage()">
+    <header>
+        <div class="header-content">
+            <h1 data-am="የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት" data-en="Electric Stove Manufacturing Company">የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት</h1>
+            <nav>
+                 <a href="records.html" data-am="መዝገቦችን እይ" data-en="View Records" class="header-link" title="መዝገቦችን እይ">
+                    <i class="fa-solid fa-clipboard-list"></i> 
+                 </a>
+                 <a href="products.html" data-am="የምርት ካታሎግ" data-en="Product Catalog" class="header-link" title="የምርት ካታሎግ">
+                    <i class="fa-solid fa-box-open"></i> 
+                 </a>
+                 <a href="summary.html" data-am="ፋይናንስ ማጠቃለያ" data-en="Financial Summary" class="header-link" title="ፋይናንስ ማጠቃለያ">
+                    <i class="fa-solid fa-money-bill-trend-up"></i> 
+                 </a>
+            </nav>
+            <button id="lang-switch" onclick="toggleLanguage()" title="ቋንቋ ቀይር">
+                <i class="fa-solid fa-earth-africa"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="form-container income-form">
+            <h2 data-am="💰 የገቢ መመዝገቢያ" data-en="💰 Income Registration">💰 የገቢ መመዝገቢያ</h2>
+            <form id="income-form" action="#" onsubmit="handleFormSubmission(event, 'ገቢ', 'Income')">
+                
+                <label data-am="ስም:" data-en="Customer Name:" for="customer_name">ስም:</label>
+                <input type="text" id="customer_name" name="customer_name" required>
+
+                <label data-am="የምጣዱ ዋጋ (ብር):" data-en="Product Price (ETB):" for="product_price">የምጣዱ ዋጋ (ብር):</label>
+                <input type="number" id="product_price" name="product_price" min="0" required>
+                
+                <label data-am="ቃብድ (ብር):" data-en="Deposit (ETB):" for="deposit">ቃብድ (ብር):</label>
+                <input type="number" id="deposit" name="deposit" min="0" value="0">
+
+                <label data-am="የሽያጭ ቀን (ቀ/ወ/ዓ)፡" data-en="Sale Date (D/M/Y):" for="sale_date">የሽያጭ ቀን (ቀ/ወ/ዓ)፡</label>
+                <input type="text" id="sale_date" name="sale_date" placeholder="ለምሳሌ: 25/03/2018 (በኢትዮጵያ)">
+
+                <label data-am="ዋስትና ማብቂያ (ቀ/ወ/ዓ)፡" data-en="Warranty Expiry (D/M/Y):" for="warranty_expiry">ዋስትና ማብቂያ (ቀ/ወ/ዓ)፡</label>
+                <input type="text" id="warranty_expiry" name="warranty_expiry" placeholder="ለምሳሌ: 25/03/2019 (በኢትዮጵያ)">
+                
+                <label data-am="ስልክ ቁጥር:" data-en="Phone Number:" for="phone">ስልክ ቁጥር:</label>
+                <input type="tel" id="phone" name="phone" required>
+
+                <label data-am="FT (አማራጭ):" data-en="FT (Optional):" for="ft">FT (አማራጭ):</label>
+                <input type="text" id="ft" name="ft">
+
+                <button type="submit" class="submit-button" data-am="ገቢ አስመዝግብ" data-en="Register Income">ገቢ አስመዝግብ</button>
+            </form>
+        </section>
+
+        <section class="form-container expense-form">
+            <h2 data-am="💸 የወጪ መመዝገቢያ" data-en="💸 Expense Registration">💸 የወጪ መመዝገቢያ</h2>
+            <form id="expense-form" action="#" onsubmit="handleFormSubmission(event, 'ወጪ', 'Expense')">
+                
+                <label data-am="የእቃው ስም:" data-en="Item Name:" for="item_name">የእቃው ስም:</label>
+                <input type="text" id="item_name" name="item_name" required>
+
+                <label data-am="የአንዱ እቃ ዋጋ (ብር):" data-en="Unit Price (ETB):" for="item_unit_price">የአንዱ እቃ ዋጋ (ብር):</label>
+                <input type="number" id="item_unit_price" name="item_unit_price" min="0" required>
+                
+                <label data-am="የእቃው ብዛት:" data-en="Quantity:" for="item_quantity">የእቃው ብዛት:</label>
+                <input type="number" id="item_quantity" name="item_quantity" min="1" required>
+
+                <label data-am="ድምር (ብር):" data-en="Total (ETB):" for="total_expense">ድምር (ብር):</label>
+                <input type="number" id="total_expense" name="total_expense" readonly value="0">
+                
+                <button type="submit" class="submit-button expense-button" data-am="ወጪ አስመዝግብ" data-en="Register Expense">ወጪ አስመዝግብ</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p data-am="&copy; 2025 የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት።" data-en="&copy; 2025 Electric Stove Manufacturing Co.">
+            &copy; 2025 የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት።
+        </p>
+    </footer>
+    
+    <script src="script.js"></script> 
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-am="የመዝገብ መመልከቻ" data-en="Records Viewer">የመዝገብ መመልከቻ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body onload="toggleLanguage(); displayRecords('income'); displayRecords('expense');">
+    <header>
+        <div class="header-content">
+            <h1 data-am="የመዝገብ መመልከቻ" data-en="Records Viewer">የመዝገብ መመልከቻ</h1>
+            <nav>
+                <a href="index.html" data-am="ወደ ፎርም ተመለስ" data-en="Back to Form" class="header-link" title="ወደ ፎርም ተመለስ">
+                    <i class="fa-solid fa-file-signature"></i> 
+                </a>
+                <a href="products.html" data-am="የምርት ካታሎግ" data-en="Product Catalog" class="header-link" title="የምርት ካታሎግ">
+                    <i class="fa-solid fa-box-open"></i> 
+                </a>
+                <a href="summary.html" data-am="ፋይናንስ ማጠቃለያ" data-en="Financial Summary" class="header-link" title="ፋይናንስ ማጠቃለያ">
+                    <i class="fa-solid fa-money-bill-trend-up"></i> 
+                </a>
+            </nav>
+            <button id="lang-switch" onclick="toggleLanguage()" title="ቋንቋ ቀይር">
+                <i class="fa-solid fa-earth-africa"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="search-bar">
+            <input type="text" id="record-search" onkeyup="displayRecords('income'); displayRecords('expense');" 
+                   data-am="ለመፈለግ ስም፣ ስልክ ወይም ቀን ያስገቡ..." 
+                   data-en="Search by Name, Phone, or Date..." 
+                   placeholder="ለመፈለግ ስም፣ ስልክ ወይም ቀን ያስገቡ..."
+            >
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+        
+        <div class="section-header">
+            <h2 data-am="💰 የገቢ መዝገቦች" data-en="💰 Income Records">💰 የገቢ መዝገቦች</h2>
+            <div> 
+                <button class="export-button" onclick="exportRecords('income')" data-am="ወደ CSV አውርድ" data-en="Export to CSV">
+                    <i class="fa-solid fa-download"></i> ወደ CSV አውርድ
+                </button>
+                <button class="delete-button" onclick="clearRecords('income')" data-am="ሁሉንም ገቢዎች አጥፋ" data-en="Clear All Income">ሁሉንም ገቢዎች አጥፋ</button>
+            </div>
+        </div>
+        <div class="records-table-wrapper"> 
+            <div id="income-table-container">
+                </div>
+        </div>
+
+        <div class="section-header">
+            <h2 data-am="💸 የወጪ መዝገቦች" data-en="💸 Expense Records">💸 የወጪ መዝገቦች</h2>
+            <div> 
+                <button class="export-button" onclick="exportRecords('expense')" data-am="ወደ CSV አውርድ" data-en="Export to CSV">
+                    <i class="fa-solid fa-download"></i> ወደ CSV አውርድ
+                </button>
+                <button class="delete-button" onclick="clearRecords('expense')" data-am="ሁሉንም ወጪዎች አጥፋ" data-en="Clear All Expense">ሁሉንም ወጪዎች አጥፋ</button>
+            </div>
+        </div>
+        <div class="records-table-wrapper">
+            <div id="expense-table-container">
+                </div>
+        </div>
+
+    </main>
+    
+    <footer>
+        <p data-am="&copy; 2025 የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት።" data-en="&copy; 2025 Electric Stove Manufacturing Co.">
+            &copy; 2025 የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት።
+        </p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-am="የፋይናንስ ማጠቃለያ" data-en="Financial Summary">የፋይናንስ ማጠቃለያ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body onload="toggleLanguage(); calculateSummary();">
+    <header>
+        <div class="header-content">
+            <h1 data-am="ጠቅላላ የፋይናንስ ሁኔታ" data-en="Overall Financial Status">ጠቅላላ የፋይናንስ ሁኔታ</h1>
+            <nav>
+                <a href="index.html" data-am="ወደ ፎርም ተመለስ" data-en="Back to Form" class="header-link" title="ወደ ፎርም ተመለስ">
+                    <i class="fa-solid fa-file-signature"></i> 
+                </a>
+                <a href="records.html" data-am="መዝገቦችን እይ" data-en="View Records" class="header-link" title="መዝገቦችን እይ">
+                    <i class="fa-solid fa-clipboard-list"></i> 
+                </a>
+                <a href="products.html" data-am="የምርት ካታሎግ" data-en="Product Catalog" class="header-link" title="የምርት ካታሎግ">
+                    <i class="fa-solid fa-box-open"></i> 
+                </a>
+            </nav>
+            <button id="lang-switch" onclick="toggleLanguage()" title="ቋንቋ ቀይር">
+                <i class="fa-solid fa-earth-africa"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="summary-container">
+        <h2 class="section-title" data-am="ጠቅላላ ገቢ፣ ወጪ እና ትርፍ" data-en="Total Income, Expense, and Profit">ጠቅላላ ገቢ፣ ወጪ እና ትርፍ</h2>
+        
+        <div class="summary-cards">
+            
+            <div class="summary-card income-card">
+                <h3 data-am="ጠቅላላ ገቢ (Total Income)" data-en="Total Income">ጠቅላላ ገቢ (Total Income)</h3>
+                <p id="total-income" class="summary-value">0.00 ብር</p>
+            </div>
+            
+            <div class="summary-card expense-card">
+                <h3 data-am="ጠቅላላ ወጪ (Total Expense)" data-en="Total Expense">ጠቅላላ ወጪ (Total Expense)</h3>
+                <p id="total-expense" class="summary-value">0.00 ብር</p>
+            </div>
+
+            <div class="summary-card profit-card">
+                <h3 data-am="የተጣራ ትርፍ (Net Profit)" data-en="Net Profit">የተጣራ ትርፍ (Net Profit)</h3>
+                <p id="net-profit" class="summary-value">0.00 ብር</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p data-am="&copy; 2025 የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት።" data-en="&copy; 2025 Electric Stove Manufacturing Co.">
+            &copy; 2025 የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት።
+        </p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

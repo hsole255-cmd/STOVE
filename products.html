@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-am="የምርት ካታሎግ" data-en="Product Catalog">የምርት ካታሎግ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body onload="toggleLanguage(); displayProducts();">
+    <header>
+        <div class="header-content">
+            <h1 data-am="የምርት ካታሎግ" data-en="Product Catalog">የምርት ካታሎግ</h1>
+            <nav>
+                <a href="index.html" data-am="ወደ ፎርም ተመለስ" data-en="Back to Form" class="header-link" title="ወደ ፎርም ተመለስ">
+                    <i class="fa-solid fa-file-signature"></i> 
+                </a>
+                <a href="records.html" data-am="መዝገቦችን እይ" data-en="View Records" class="header-link" title="መዝገቦችን እይ">
+                    <i class="fa-solid fa-clipboard-list"></i> 
+                </a>
+                <a href="summary.html" data-am="ፋይናንስ ማጠቃለያ" data-en="Financial Summary" class="header-link" title="ፋይናንስ ማጠቃለያ">
+                    <i class="fa-solid fa-money-bill-trend-up"></i> 
+                </a>
+            </nav>
+            <button id="lang-switch" onclick="toggleLanguage()" title="ቋንቋ ቀይር">
+                <i class="fa-solid fa-earth-africa"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="product-catalog">
+        
+        <section class="form-container">
+            <h2 data-am="✨ አዲስ ምርት አስመዝግብ" data-en="✨ Register New Product">✨ አዲስ ምርት አስመዝግብ</h2>
+            <form id="product-form" action="#" onsubmit="handleProductSubmission(event)">
+                
+                <label data-am="የምርት ኮድ/ሞዴል:" data-en="Product Code/Model:" for="product_code">የምርት ኮድ/ሞዴል:</label>
+                <input type="text" id="product_code" name="product_code" required>
+
+                <label data-am="የምርት አይነት:" data-en="Product Type:" for="product_type">የምርት አይነት:</label>
+                <input type="text" id="product_type" name="product_type" placeholder="ምሳሌ: 400W ቆጣቢ ምጣድ" required>
+                
+                <label data-am="የዋጋ መነሻ (ብር):" data-en="Base Price (ETB):" for="base_price">የዋጋ መነሻ (ብር):</label>
+                <input type="number" id="base_price" name="base_price" min="0" required>
+                
+                <label data-am="ዋስትና (ዓመት):" data-en="Warranty (Years):" for="warranty_years">ዋስትና (ዓመት):</label>
+                <input type="number" id="warranty_years" name="warranty_years" min="0" value="1">
+
+                <button type="submit" class="submit-button" data-am="ምርት አስመዝግብ" data-en="Register Product">ምርት አስመዝግብ</button>
+            </form>
+        </section>
+
+        <section class="form-container" style="width: 100%; min-width: 300px;">
+            <div class="section-header">
+                <h2 data-am="📦 የምርት ዝርዝር" data-en="📦 Product List">📦 የምርት ዝርዝር</h2>
+                <button class="delete-button" onclick="clearProducts()" data-am="ካታሎግ አጥፋ" data-en="Clear Catalog">ካታሎግ አጥፋ</button>
+            </div>
+            <div class="records-table-wrapper"> 
+                <div id="product-table-container">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer>
+        <p data-am="&copy; 2025 የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት።" data-en="&copy; 2025 Electric Stove Manufacturing Co.">
+            &copy; 2025 የኤሌክትሪክ ምጣድ ማምረቻ ድርጅት።
+        </p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

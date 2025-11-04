@@ -1,0 +1,485 @@
+/* *** ንፁህ (Clean) እና ወርቃማ ዘመናዊ ዲዛይን (Modern Gold Theme) *** */
+
+/* ቋሚ ቀለሞች:
+   - ዋና ዳራ: #F4F6F6 (በጣም ቀላል ግራጫ)
+   - የካርድ ዳራ: #FFFFFF (ነጭ)
+   - ዋና ጽሑፍ: #34495E (ጥቁር ሰማያዊ ግራጫ)
+   - አክሰንት/ወርቅ: #FFC300 (ደማቅ ወርቃማ ቢጫ)
+   - ጥቁር ራስጌ: #1C2833 (ጥልቅ ጥቁር ሰማያዊ)
+*/
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F4F6F6; 
+    color: #34495E; 
+    line-height: 1.6;
+    transition: background-color 0.5s;
+}
+
+/* ራስጌ (Header) */
+header {
+    background-color: #1C2833; 
+    color: white;
+    padding: 18px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25); 
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.9em;
+    font-weight: 800;
+    color: #FFC300; 
+}
+
+/* አገናኝ (Link) እና አዝራር (Button) ስታይል */
+.header-link, #lang-switch {
+    text-decoration: none;
+    font-size: 0.95em;
+    font-weight: 600;
+    border-radius: 6px; 
+    transition: all 0.3s ease;
+    border: none; 
+    background: transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+.header-link {
+    color: #F8F9F9; 
+    padding: 10px;
+    margin-right: 15px;
+}
+
+.header-link:hover {
+    color: #FFC300; 
+    background-color: rgba(255, 195, 0, 0.1);
+}
+
+.header-link i {
+    font-size: 1.5em; 
+    display: block;
+}
+
+/* የቋንቋ መቀየሪያ ቁልፍ (አይከን) */
+#lang-switch {
+    width: 48px; 
+    height: 48px; 
+    padding: 0; 
+    border-radius: 50%; 
+    background-color: #FFC300;
+    color: #1C2833;
+    border: none;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+#lang-switch:hover {
+    background-color: #FFA000;
+    transform: scale(1.05);
+}
+
+#lang-switch i {
+    font-size: 1.4em; 
+}
+
+
+/* ዋና ይዘት (Main Content) እና ካርዶች */
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.form-container, .summary-card, .product-card {
+    background-color: white;
+    padding: 35px;
+    border-radius: 10px; 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); 
+    width: 48%; 
+    min-width: 300px;
+    border-top: 6px solid #FFC300; 
+}
+
+.form-container h2 {
+    color: #1C2833;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    font-size: 1.7em;
+    font-weight: 700;
+    border-bottom: 3px solid #FFC300; 
+    display: inline-block; 
+}
+
+/* ግብዓቶች (Inputs) */
+form label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #34495E;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"],
+form input[type="tel"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #BDC3C7;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+form input:focus {
+    border-color: #FFC300;
+    box-shadow: 0 0 0 0.2rem rgba(255, 195, 0, 0.4);
+    outline: none;
+}
+
+/* ማስገቢያ አዝራሮች (Submit Buttons) */
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 40px;
+    background-color: #FFC300; 
+    color: #1C2833; 
+    border: none;
+    border-radius: 6px;
+    font-size: 1.15em;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #FFA000;
+    transform: translateY(-2px);
+}
+
+.expense-button {
+    background-color: #E74C3C; 
+    color: white;
+}
+
+.expense-button:hover {
+    background-color: #C0392B;
+}
+
+/* *** የመዝገብ ገጽ (Records Page) ስታይል *** */
+main:has(.records-table-wrapper) { 
+    display: block;
+}
+
+/* *** ለፍለጋ መስኮት (Search Bar) የተጨመረ ስታይል *** */
+.search-bar {
+    position: relative;
+    width: 60%; 
+    min-width: 300px;
+    margin: 20px auto 40px auto; 
+}
+
+#record-search {
+    width: 100%;
+    padding: 15px 15px 15px 45px; 
+    border: 2px solid #BDC3C7;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    font-size: 1em;
+}
+
+#record-search:focus {
+    border-color: #FFC300;
+    box-shadow: 0 0 0 0.2rem rgba(255, 195, 0, 0.4);
+    outline: none;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #BDC3C7;
+    font-size: 1.1em;
+}
+
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: #1C2833; 
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.8em;
+    border-bottom: 3px solid #FFC300; 
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.records-table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.records-table {
+    width: 100%;
+    min-width: 900px; 
+    border-collapse: collapse;
+    border-radius: 8px; 
+    overflow: hidden; 
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+.records-table th, .records-table td {
+    border: none; 
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 0.95em;
+    white-space: nowrap;
+}
+
+.records-table th {
+    background-color: #1C2833; 
+    color: #FFC300; 
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.records-table tr:nth-child(even) {
+    background-color: #F8F9F9;
+}
+
+.records-table tr:hover {
+    background-color: #EBF5FB;
+    cursor: pointer;
+}
+
+/* የማውረጃ ቁልፍ (Export Button) ስታይል */
+.export-button {
+    background-color: #2980B9; 
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    text-transform: uppercase;
+    margin-right: 10px; 
+}
+
+.export-button:hover {
+    background-color: #2471A3; 
+}
+
+.export-button i {
+    margin-right: 5px;
+}
+
+
+.delete-button {
+    background-color: #E74C3C; 
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    text-transform: uppercase;
+}
+
+.delete-button:hover {
+    background-color: #C0392B;
+}
+
+.no-records {
+    text-align: center;
+    padding: 20px;
+    background-color: #FEF9E7; 
+    color: #D68910; 
+    border: 1px solid #FFC300;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+
+/* *** ለምርት ካታሎግ ገጽ (products.html) የተጨመሩ ስታይሎች *** */
+
+.section-title {
+    color: #1C2833;
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    width: 100%;
+    padding-top: 10px;
+}
+
+.product-catalog {
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.product-card {
+    transition: transform 0.3s ease;
+    border-left: 6px solid #FFC300;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.product-card h3 {
+    color: #FFC300; 
+    border-bottom: 1px solid #BDC3C7;
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.product-card ul {
+    list-style-type: '⚡ '; 
+    padding-left: 20px;
+    margin-top: 15px;
+}
+
+/* *** ለፋይናንስ ማጠቃለያ ገጽ (summary.html) የተጨመሩ ስታይሎች *** */
+
+.summary-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.summary-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    width: 100%;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.summary-card h3 {
+    margin-top: 0;
+    font-size: 1.2em;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 2px solid;
+}
+
+.summary-value {
+    font-size: 2.8em; 
+    font-weight: 800;
+    margin: 15px 0 5px 0;
+}
+
+/* የቀለም ጭብጥ ለካርዶች */
+.income-card {
+    border-top: 6px solid #2ECC71; 
+}
+.income-card h3 {
+    color: #2ECC71;
+    border-bottom-color: #2ECC71;
+}
+
+.expense-card {
+    border-top: 6px solid #E74C3C; 
+}
+.expense-card h3 {
+    color: #E74C3C;
+    border-bottom-color: #E74C3C;
+}
+
+.profit-card {
+    border-top: 6px solid #FFC300; 
+}
+.profit-card h3 {
+    color: #FFC300;
+    border-bottom-color: #FFC300;
+}
+
+
+/* ግርጌ (Footer) ስታይል */
+footer {
+    background-color: #1C2833;
+    color: #BDC3C7;
+    text-align: center;
+    padding: 18px 0;
+    margin-top: 40px;
+    width: 100%; 
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ለሞባይል ስክሪን */
+@media (max-width: 900px) {
+    .header-content {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    header h1 {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    nav {
+        order: 2; 
+        display: flex;
+        justify-content: space-around;
+        width: 80%;
+    }
+    #lang-switch {
+        order: 1; 
+        position: absolute;
+        top: 20px;
+        right: 20px;
+    }
+    main {
+        flex-direction: column;
+        align-items: center;
+    }
+    .form-container, .product-card, .summary-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .summary-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    .search-bar {
+        width: 100%; 
+        margin: 20px 0 40px 0;
+    }
+}
